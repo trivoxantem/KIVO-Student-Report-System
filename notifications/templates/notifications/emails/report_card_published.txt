@@ -1,0 +1,7 @@
+Hello {{ student_name }},
+
+Your {{ term_name }} report card for the {{ session_name }} academic session has been published by {{ school_name }}.
+
+Sign in to your KIVO student account to view it: {{ student_url }}
+
+Sent by KIVO Team.

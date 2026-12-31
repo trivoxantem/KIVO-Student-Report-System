@@ -1,0 +1,7 @@
+{
+  "name": "new-kivo",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix kivo run dev"
+  }
+}

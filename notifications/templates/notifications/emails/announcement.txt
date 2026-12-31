@@ -1,0 +1,5 @@
+{{ announcement.subject }}
+
+{{ announcement.message }}
+
+Sent by KIVO Team on behalf of {{ school_name }}.

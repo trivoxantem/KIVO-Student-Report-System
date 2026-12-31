@@ -1,0 +1,5 @@
+{% extends "notifications/emails/base.html" %}
+{% block content %}
+  <p style="margin:0 0 16px;color:#f2f7f3;font-size:21px;font-weight:bold;">{{ announcement.subject }}</p>
+  <p style="margin:0;white-space:normal;">{{ announcement.message|linebreaksbr }}</p>
+{% endblock %}

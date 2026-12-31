@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ school_name }} · KIVO</title>
+  </head>
+  <body style="margin:0;padding:28px 12px;background:#0b100d;color:#e8eee9;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;border:1px solid #26332b;border-radius:16px;background:#111914;">
+      <tr>
+        <td style="padding:26px 28px;border-bottom:1px solid #26332b;">
+          <table role="presentation" cellspacing="0" cellpadding="0">
+            <tr>
+              {% if logo_url %}
+                <td style="padding-right:12px;"><img src="{{ logo_url }}" alt="{{ school_name }} logo" width="42" height="42" style="display:block;object-fit:contain;border-radius:8px;"></td>
+              {% endif %}
+              <td>
+                <div style="color:#8bd3a4;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">KIVO · {{ school_name }}</div>
+                <div style="padding-top:5px;color:#f2f7f3;font-size:18px;font-weight:bold;">School updates, clearly delivered.</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:28px;line-height:1.65;color:#d4ddd6;font-size:15px;">
+          {% block content %}{% endblock %}
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:18px 28px;border-top:1px solid #26332b;color:#829087;font-size:12px;line-height:1.5;">
+          Sent by KIVO Team on behalf of {{ school_name }}. Please contact your school if you have questions.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
