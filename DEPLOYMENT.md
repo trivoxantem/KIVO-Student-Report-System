@@ -87,3 +87,41 @@ The build command collects static files with WhiteNoise. Verify the deployed ser
 - An API route: `https://<your-render-service>.onrender.com/api/`
 
 Render may need a few minutes to become healthy after the first deployment. A `Bad Gateway` response while the service is starting or a database connection error means to inspect the Render service logs.
+
+## 5. Deploy the React frontend
+
+The frontend is a Vite/TanStack application that does not require a Node server process for the current routes. Use a Render **Static Site**.
+
+When creating the service:
+
+- Root Directory: `kivo`
+- Build Command: `npm ci && npm run build`
+- Publish Directory: `dist/client`
+
+Set this environment variable in Render:
+
+| Name | Value |
+| --- | --- |
+| `VITE_API_BASE_URL` | `https://kivo-django-api.onrender.com/api` |
+
+This value is also included in `kivo/.env.production`. Render's environment variable should match it.
+
+No start command or web service runtime is needed for the Static Site deployment. Configure this SPA rewrite in Render:
+
+```text
+Source: /*
+Destination: /index.html
+Action: Rewrite
+```
+
+The rewrite preserves deep links and client-side routes. The existing design and API behavior remain unchanged.
+
+After the frontend has a Render hostname, also set these values on the Django Web Service:
+
+| Name | Value |
+| --- | --- |
+| `CORS_ALLOWED_ORIGINS` | `https://<your-kivo-frontend>.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://<your-kivo-frontend>.onrender.com,https://kivo-django-api.onrender.com` |
+| `KIVO_SITE_URL` | `https://<your-kivo-frontend>.onrender.com` |
+
+Replace `<your-kivo-frontend>.onrender.com` with the actual frontend hostname. If a custom frontend domain is used, add its HTTPS origin instead.

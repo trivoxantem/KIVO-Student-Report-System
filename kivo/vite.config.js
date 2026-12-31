@@ -17,7 +17,10 @@ const BROWSER_PREBUNDLE = [
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const djangoUrl = env.VITE_DJANGO_URL || "http://127.0.0.1:8000";
+  const djangoUrl = env.VITE_DJANGO_URL
+    || (mode === "production"
+      ? "https://kivo-django-api.onrender.com"
+      : "http://127.0.0.1:8000");
 
   return {
   resolve: {
