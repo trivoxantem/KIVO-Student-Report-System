@@ -1,4 +1,7 @@
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+const SERVER_API_ORIGIN = (
+  import.meta.env.VITE_DJANGO_URL || "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 const TOKEN_KEY = "kivo-api-token";
 
 export class ApiError extends Error {
@@ -34,15 +37,16 @@ function errorMessage(data, fallback) {
 
 function makeUrl(path, params) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = new URL(`${API_BASE_URL}${normalizedPath}`, import.meta.env.SSR
-    ? "http://localhost"
-    : window.location.origin);
+  const url = new URL(
+    `${API_BASE_URL}${normalizedPath}`,
+    import.meta.env.SSR ? SERVER_API_ORIGIN : window.location.origin
+  );
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
       url.searchParams.set(key, value);
     }
   });
-  return import.meta.env.SSR ? `${url.pathname}${url.search}` : url.toString();
+  return url.toString();
 }
 
 async function request(path, options = {}) {
@@ -96,7 +100,7 @@ async function request(path, options = {}) {
       window.dispatchEvent(new Event("kivo-auth-expired"));
     }
     throw new ApiError(
-      errorMessage(data, `Request failed (${response.status}).`),
+      `HTTP ${response.status}: ${errorMessage(data, "Request failed.")}`,
       response.status,
       data
     );

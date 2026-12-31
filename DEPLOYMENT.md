@@ -116,8 +116,9 @@ After the frontend has a Render hostname, also set these values on the Django We
 
 | Name | Value |
 | --- | --- |
-| `CORS_ALLOWED_ORIGINS` | `https://<your-kivo-frontend>.onrender.com` |
-| `CSRF_TRUSTED_ORIGINS` | `https://<your-kivo-frontend>.onrender.com,https://kivo-django-api.onrender.com` |
-| `KIVO_SITE_URL` | `https://<your-kivo-frontend>.onrender.com` |
+| `CORS_ALLOWED_ORIGINS` | `https://kivo-frontend-002x.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://kivo-frontend-002x.onrender.com,https://kivo-django-api.onrender.com` |
+| `KIVO_SITE_URL` | `https://kivo-frontend-002x.onrender.com` |
+| `KIVO_BACKEND_URL` | `https://kivo-django-api.onrender.com` |
 
-Replace `<your-kivo-frontend>.onrender.com` with the actual frontend hostname. If a custom frontend domain is used, add its HTTPS origin instead.
+Set these on the Django Web Service and redeploy/restart it so its CORS middleware allows browser requests from the frontend. If a custom frontend domain is used later, update both origin variables to that HTTPS origin.
