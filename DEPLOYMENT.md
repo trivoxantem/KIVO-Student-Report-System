@@ -90,31 +90,27 @@ Render may need a few minutes to become healthy after the first deployment. A `B
 
 ## 5. Deploy the React frontend
 
-The frontend is a Vite/TanStack application that does not require a Node server process for the current routes. Use a Render **Static Site**.
+The frontend is a TanStack Start application built with Vite and Nitro for Node.js. Deploy it as a Render **Web Service**.
 
-When creating the service:
+Configure the Render service as follows:
 
+- Service Type: **Web Service**
+- Runtime: **Node**
+- Node version: **22.22.0 or newer** (also enforced by `kivo/package.json`)
 - Root Directory: `kivo`
 - Build Command: `npm ci && npm run build`
-- Publish Directory: `dist/client`
+- Start Command: `npm start`
+- Publish Directory: Not used
 
-Set this environment variable in Render:
+Set this Render environment variable:
 
 | Name | Value |
 | --- | --- |
 | `VITE_API_BASE_URL` | `https://kivo-django-api.onrender.com/api` |
 
-This value is also included in `kivo/.env.production`. Render's environment variable should match it.
+`VITE_API_BASE_URL` is read at build time. Render's value overrides the production default in `kivo/.env.production`; trigger a new build after changing it.
 
-No start command or web service runtime is needed for the Static Site deployment. Configure this SPA rewrite in Render:
-
-```text
-Source: /*
-Destination: /index.html
-Action: Rewrite
-```
-
-The rewrite preserves deep links and client-side routes. The existing design and API behavior remain unchanged.
+The Django API hostname is already the default for production. `VITE_DJANGO_URL` only configures Vite's local development proxy and is not needed on Render.
 
 After the frontend has a Render hostname, also set these values on the Django Web Service:
 
